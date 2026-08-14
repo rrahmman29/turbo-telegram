@@ -1,0 +1,733 @@
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jeyya🌻</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      /* Background Warm Dark Amber/Wood */
+      background: linear-gradient(135deg, #2b1d0c 0%, #140c04 50%, #261808 100%);
+      color: #fff;
+    }
+
+    .main-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ==========================================
+       ANIMASI BUNGA MATAHARI & HATI KUNING MELAYANG (🌻💛✨)
+       ========================================== */
+    .hearts-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+
+    .hearts-container.hide {
+      opacity: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0.9;
+      animation: floatUp linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 200, 0, 0.7));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.3) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* ==========================================
+       0. LAYAR LOADING TEMA BUNGA MATAHARI
+       ========================================== */
+    #loadingScreen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #24180a 0%, #120a03 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+
+    #loadingScreen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-wreath-wrapper {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .loading-wreath {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: spinWreath 12s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(255, 200, 0, 0.5));
+    }
+
+    @keyframes spinWreath {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .loading-percent {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ffe066;
+      text-shadow: 0 0 12px rgba(255, 224, 102, 0.7);
+    }
+
+    .loading-text {
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #ffc107;
+      font-weight: 500;
+      animation: pulseText 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ==========================================
+       1. SLIDE COVER AWAL & OUTRO
+       ========================================== */
+    #slide1, #slideOutro {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #3d280f 0%, #1a1005 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    #slide1 {
+      cursor: pointer;
+    }
+
+    #slide1.hide {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(1.05);
+    }
+
+    #slideOutro {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+      z-index: 15;
+    }
+
+    #slideOutro.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .glow-box {
+      width: 90%;
+      max-width: 400px;
+      padding: 52px 28px;
+      background: rgba(45, 30, 12, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      box-shadow: 0 0 45px rgba(255, 180, 0, 0.35);
+      text-align: center;
+      animation: ambientGlow 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes ambientGlow {
+      0% { box-shadow: 0 0 30px rgba(255, 180, 0, 0.3); }
+      100% { box-shadow: 0 0 65px rgba(255, 215, 0, 0.6); }
+    }
+
+    .jeyya-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 4rem;
+      color: #ffe066;
+      text-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .heart-glow {
+      font-size: 3.2rem;
+      animation: heartPulse 1.8s infinite ease-in-out;
+      display: inline-block;
+    }
+
+    @keyframes heartPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    .tap-text {
+      font-size: 1rem;
+      color: rgba(255, 245, 210, 0.9);
+      font-weight: 300;
+    }
+
+    /* ==========================================
+       2. SLIDE VIDEO TRANSISI
+       ========================================== */
+    #videoSlide {
+      position: absolute;
+      inset: 0;
+      background: #120a03;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    #videoSlide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #transisiVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    video::-webkit-media-controls { display: none !important; }
+    video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none !important; }
+    video::-webkit-media-controls-panel { display: none !important; }
+
+    /* ==========================================
+       2.5 SLIDE SAMPUL BUKU (BOOK COVER - DIPERBESAR)
+       ========================================== */
+    #bookCoverSlide {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2b1d0c 0%, #140c04 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 12;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: scale(0.92);
+      padding: 10px 0;
+    }
+
+    #bookCoverSlide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .book-cover-card {
+      width: 92%;
+      max-width: 450px;
+      min-height: 620px;
+      max-height: 88vh;
+      background: linear-gradient(145deg, #38200d 0%, #1f1005 100%);
+      border-radius: 20px;
+      border: 3px solid #d99b26;
+      box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.88),
+        inset 0 0 35px rgba(255, 200, 0, 0.18),
+        0 0 20px rgba(217, 155, 38, 0.45);
+      padding: 60px 30px 45px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Bingkai hiasan garis emas di dalam sampul buku */
+    .book-cover-card::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border: 1px dashed rgba(255, 215, 0, 0.45);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: #ffe066;
+      text-shadow: 0 0 20px rgba(255, 215, 0, 0.65), 2px 2px 4px rgba(0,0,0,0.8);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .book-credit {
+      font-size: 0.92rem;
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(255, 224, 102, 0.85);
+      letter-spacing: 1.5px;
+      margin-bottom: 75px;
+    }
+
+    .btn-open-book {
+      background: linear-gradient(135deg, #d98200 0%, #a66000 100%);
+      color: #ffffff;
+      padding: 16px 42px;
+      border-radius: 30px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 230, 150, 0.6);
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(217, 130, 0, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 2;
+    }
+
+    .btn-open-book:active {
+      transform: scale(0.95);
+    }
+
+    /* ==========================================
+       SLIDE KERTAS SURAT (DIPERBESAR SESUAI FOTO)
+       ========================================== */
+    .paper-slide {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #2b1d0c 0%, #140c04 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      transform: scale(0.92);
+      padding: 10px 0;
+    }
+
+    .paper-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .paper-card {
+      width: 92%;
+      max-width: 450px;
+      min-height: 620px;
+      max-height: 88vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      
+      background-color: #fdf6db;
+      background-image: 
+        linear-gradient(90deg, rgba(220, 150, 30, 0.2) 1px, transparent 1px),
+        repeating-linear-gradient(transparent, transparent 31px, rgba(180, 130, 40, 0.18) 32px);
+      background-size: 100% 100%, 100% 32px;
+      
+      color: #36220f;
+      padding: 50px 32px 35px 32px;
+      border-radius: 20px;
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      
+      box-shadow: 
+        0 25px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 40px rgba(212, 160, 23, 0.2),
+        0 0 0 1px rgba(212, 160, 23, 0.45);
+      
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .paper-card::-webkit-scrollbar { display: none; }
+
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: 30px;
+      width: 28px;
+      height: 62px;
+      background: #d98200;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+    }
+
+    .paper-subtitle {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #9e6500;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .typing-box {
+      font-size: 1.1rem;
+      color: #36220f;
+      line-height: 32px;
+      min-height: 350px;
+      text-align: center;
+      width: 100%;
+      margin-bottom: 15px;
+      white-space: pre-wrap;
+      font-weight: 500;
+    }
+
+    .typing-box::after {
+      content: '|';
+      animation: blink 0.7s infinite;
+      color: #d98200;
+      font-weight: bold;
+    }
+
+    .typing-box.done::after {
+      content: '';
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .btn-action {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      background: #2b1d0c;
+      color: #ffe066;
+      padding: 16px 40px;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 200, 0, 0.4);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      margin-top: 10px;
+    }
+
+    .btn-action.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .btn-action:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="lagu.mp3" loop></audio>
+  <audio id="sfxKertas" src="kertas.mp3"></audio>
+
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <div class="main-container">
+
+    <div id="loadingScreen">
+      <div class="loading-wreath-wrapper">
+        <img src="loading.jpg" alt="Loading" class="loading-wreath">
+        <div id="loadingPercent" class="loading-percent">0%</div>
+      </div>
+      <div class="loading-text">Memulai...</div>
+    </div>
+
+    <div id="slide1" onclick="startTransitionVideo()">
+      <div class="glow-box">
+        <div class="jeyya-text">
+          Jeyya <span class="heart-glow">🌻</span>
+        </div>
+        <div class="tap-text">Ketuk di mana saja untuk mulai</div>
+      </div>
+    </div>
+
+    <div id="videoSlide">
+      <video id="transisiVideo" autoplay muted playsinline webkit-playsinline preload="auto">
+        <source src="transisi.mp4" type="video/mp4">
+        Browser kamu tidak mendukung video.
+      </video>
+    </div>
+
+    <div id="bookCoverSlide">
+      <div class="book-cover-card">
+        <div class="book-title">For Jeyya 🌻</div>
+        <div class="book-credit">Idea from rahman</div>
+        
+        <button class="btn-open-book" onclick="openBook()">
+          Buka Halaman Pertama ✨
+        </button>
+      </div>
+    </div>
+
+    <div id="slide2" class="paper-slide">
+      <div class="paper-card">
+        <div class="ribbon"></div>
+        <div class="paper-subtitle">Pesan Bagian I</div>
+
+        <div id="typeText1" class="typing-box"></div>
+
+        <button id="btnLanjutkan" class="btn-action" onclick="goToSlide3()">
+          Lanjutkan ✨
+        </button>
+      </div>
+    </div>
+
+    <div id="slide3" class="paper-slide">
+      <div class="paper-card">
+        <div class="ribbon"></div>
+        <div class="paper-subtitle">Pesan Bagian II</div>
+
+        <div id="typeText2" class="typing-box"></div>
+
+        <button id="btnSelesai" class="btn-action" onclick="finishStory()">
+          Selesai 🌻
+        </button>
+      </div>
+    </div>
+
+    <div id="slideOutro">
+      <div class="glow-box">
+        <div class="jeyya-text">
+          Thank You <span class="heart-glow">🌻</span>
+        </div>
+        <div class="tap-text">Makasih ya udah luangin baca dari awal sampe akhir✨</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // PESAN SURAT
+    const pesanSlide1 = "aku cuma mau bilang makasih udah hadir di hidupku. bertemu kamu adalah hal yang engga pernah aku bayangin sebelumnya. kalau bukan kamu orangnya aku gaakan pernah tau bahwa aku layak dicinta sebaik ini....";
+    const pesanSlide2 = "di tahun ini, dan ditahun tahun selanjutnya semoga tetep kamu orangnya, i love you.";
+
+    // 1. SIMULASI LOADING
+    window.addEventListener('DOMContentLoaded', () => {
+      let percent = 0;
+      const percentEl = document.getElementById('loadingPercent');
+      const loadingScreen = document.getElementById('loadingScreen');
+      const music = document.getElementById('bgMusic');
+
+      const interval = setInterval(() => {
+        percent += Math.floor(Math.random() * 9) + 4;
+        if (percent >= 100) {
+          percent = 100;
+          clearInterval(interval);
+          
+          if (music) {
+            music.play().catch(e => {
+              console.log("Autoplay diblokir browser, musik akan berjalan saat klik pertama:", e);
+            });
+          }
+
+          setTimeout(() => {
+            loadingScreen.classList.add('fade-out');
+          }, 300);
+        }
+        percentEl.textContent = percent + '%';
+      }, 80);
+
+      setInterval(spawnHeart, 350);
+    });
+
+    // FUNGSI MEMBUAT BUNGA MATAHARI & HATI KUNING MELAYANG (🌻💛✨🌼)
+    function spawnHeart() {
+      const container = document.getElementById('heartsContainer');
+      if (!container) return;
+
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+
+      const icons = ['🌻', '💛', '✨', '🌼', '☀️'];
+      heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+
+      heart.style.left = Math.random() * 90 + 5 + '%';
+      const duration = Math.random() * 3 + 3.5;
+      heart.style.animationDuration = duration + 's';
+      heart.style.fontSize = (Math.random() * 1.1 + 0.9) + 'rem';
+
+      container.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    // 2. MEMUTAR VIDEO TRANSISI -> PINDAH KE SAMPUL BUKU
+    function startTransitionVideo() {
+      const slide1 = document.getElementById('slide1');
+      const videoSlide = document.getElementById('videoSlide');
+      const video = document.getElementById('transisiVideo');
+      const music = document.getElementById('bgMusic');
+      const hearts = document.getElementById('heartsContainer');
+
+      hearts.classList.add('hide');
+
+      if (music && music.paused) {
+        music.play().catch(e => console.log(e));
+      }
+
+      slide1.classList.add('hide');
+      videoSlide.classList.add('active');
+
+      video.currentTime = 0;
+      video.play().catch(e => console.log("Video Error:", e));
+
+      let hasFinished = false;
+
+      function nextToBookCover() {
+        if (hasFinished) return;
+        hasFinished = true;
+
+        videoSlide.classList.remove('active');
+        
+        setTimeout(() => {
+          hearts.classList.remove('hide');
+          playKertasSound();
+          document.getElementById('bookCoverSlide').classList.add('active');
+        }, 300);
+      }
+
+      video.onended = nextToBookCover;
+      setTimeout(nextToBookCover, 4100);
+    }
+
+    // FUNGSI MEMBUKA BUKU (PINDAH KE HALAMAN PERTAMA / SLIDE 2)
+    function openBook() {
+      const bookCover = document.getElementById('bookCoverSlide');
+      bookCover.classList.remove('active');
+
+      setTimeout(() => {
+        playKertasSound();
+        document.getElementById('slide2').classList.add('active');
+        startTyping('typeText1', pesanSlide1, 'btnLanjutkan');
+      }, 400);
+    }
+
+    // FUNGSI EFEK SUARA KERTAS
+    function playKertasSound() {
+      const sfx = document.getElementById('sfxKertas');
+      if (sfx) {
+        sfx.currentTime = 0;
+        sfx.play().catch(e => console.log("SFX Error:", e));
+      }
+    }
+
+    // 3. EFEK KETIKAN TEKS
+    function startTyping(elementId, text, buttonId) {
+      const element = document.getElementById(elementId);
+      const button = document.getElementById(buttonId);
+      let index = 0;
+      element.innerHTML = "";
+
+      function typeChar() {
+        if (index < text.length) {
+          element.innerHTML += text.charAt(index);
+          index++;
+          setTimeout(typeChar, 45);
+        } else {
+          element.classList.add('done');
+          setTimeout(() => {
+            button.classList.add('show');
+          }, 300);
+        }
+      }
+
+      typeChar();
+    }
+
+    // 4. PINDAH KE SLIDE 3 (SURAT 2)
+    function goToSlide3() {
+      const slide2 = document.getElementById('slide2');
+      const slide3 = document.getElementById('slide3');
+
+      slide2.classList.remove('active');
+
+      setTimeout(() => {
+        playKertasSound();
+        slide3.classList.add('active');
+        startTyping('typeText2', pesanSlide2, 'btnSelesai');
+      }, 400);
+    }
+
+    // 5. FINISH STORY -> MENAMPILKAN OUTRO "THANK YOU 🌻"
+    function finishStory() {
+      const slide3 = document.getElementById('slide3');
+      const slideOutro = document.getElementById('slideOutro');
+
+      slide3.classList.remove('active');
+
+      setTimeout(() => {
+        playKertasSound();
+        slideOutro.classList.add('active');
+      }, 500);
+    }
+  </script>
+</body>
+</html>
